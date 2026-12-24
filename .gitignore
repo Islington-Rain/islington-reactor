@@ -1,0 +1,36 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+cmake-build-debug/
+cmake-build-release/
+
+# Compiled objects / binaries
+*.o
+*.obj
+*.a
+*.so
+*.la
+*.dylib
+*.exe
+*.out
+a.out
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake.stamp
+compile_commands.json
+
+# Benchmark outputs (keep the script, ignore generated runs)
+benchmarks/results/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+.cache/
