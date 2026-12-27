@@ -273,7 +273,9 @@ stateDiagram-v2
 ./build/echo_bench --port 8888 --conns 256 --threads 2 --size 64 --seconds 5
 ```
 
-`echo_bench` 每个连接保持 1 个在途请求（ping-pong），用 `poll` 驱动多个连接，统计吞吐与客户端观测到的 RTT 分位数。详细口径与注意事项见 [`benchmarks/README.md`](benchmarks/README.md)。**仓库不包含预填的跑分数字**——不同机器差异很大，建议在自己机器上跑一遍后把结果提交为 `benchmarks/RESULTS.md`。
+`echo_bench` 每个连接保持 1 个在途请求（ping-pong），用 `poll` 驱动多个连接，统计吞吐与客户端观测到的 RTT 分位数。详细口径与注意事项见 [`benchmarks/README.md`](benchmarks/README.md)。
+
+一次 Ubuntu 26.04 / g++ 15 的实机跑分与质量检查已整理进 [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)：4 IO 线程、256 并发长连接下 epoll LT 达到 **56,487 req/s**（p99 5.34 ms，零错误），`ctest` 2/2 通过，ASan/UBSan/TSan 全通过。不同机器的绝对值差异很大，建议自己也跑一遍对比。
 
 ---
 

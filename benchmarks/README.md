@@ -44,6 +44,6 @@ REACTOR_EPOLL_MODE=et ./build/echo_server 8888 4 &
 - `echo_server` uses one accept loop + a pool of IO loops; the benchmark's
   client threads compete with the server for CPU when both run on one machine,
   so absolute numbers are a lower bound for a two-machine setup.
-- For reference numbers measured on your own machine, keep a copy of
-  `benchmarks/results/*.md` in the repo (for example as `RESULTS.md`) once you
-  have run it.
+- A reference run on Ubuntu 26.04 / g++ 15 is recorded in
+  [`RESULTS.md`](RESULTS.md) (56,487 req/s at 256 connections, epoll LT). Keep
+  your own `benchmarks/results/*.md` alongside it when comparing machines.
