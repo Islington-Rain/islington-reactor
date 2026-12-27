@@ -49,17 +49,18 @@ static void testAppendRetrieve() {
 static void testGrowAndCompact() {
   Buffer buf(16);
   // Force multiple growths and compactions.
+  size_t discarded = 0;
   for (int i = 0; i < 2000; ++i) {
     buf.append("0123456789");
     if (i % 3 == 0) {
       buf.retrieve(4);
+      discarded += 4;
     }
   }
   const std::string all = buf.retrieveAllAsString();
-  CHECK(all.size() == 2000 * 10 - 667 * 4);
+  CHECK(all.size() == 2000 * 10 - discarded);
   for (size_t i = 0; i < all.size(); ++i) {
-    CHECK(all[i] == static_cast<char>('0' + (i % 10)));
-    if (g_failures > 20) break;
+    CHECK(all[i] == static_cast<char>('0' + ((i + discarded) % 10)));
   }
 }
 

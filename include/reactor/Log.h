@@ -59,9 +59,11 @@ class LogMessage {
     struct tm tmv;
     localtime_r(&ts.tv_sec, &tmv);
     char timeBuf[48];
-    std::snprintf(timeBuf, sizeof timeBuf, "%04d-%02d-%02d %02d:%02d:%02d.%06ld",
+    // tv_nsec / 1000 is in [0, 999999]; cast to int so the compiler can prove
+    // that "%06d" cannot truncate into the 48-byte buffer.
+    std::snprintf(timeBuf, sizeof timeBuf, "%04d-%02d-%02d %02d:%02d:%02d.%06d",
                   tmv.tm_year + 1900, tmv.tm_mon + 1, tmv.tm_mday, tmv.tm_hour,
-                  tmv.tm_min, tmv.tm_sec, ts.tv_nsec / 1000);
+                  tmv.tm_min, tmv.tm_sec, static_cast<int>(ts.tv_nsec / 1000));
 
     static const char* kNames[] = {"TRACE", "DEBUG", "INFO ", "WARN ", "ERROR", "FATAL"};
     const char* name = (level_ >= 0 && level_ <= kLogFatal) ? kNames[level_] : "?????";

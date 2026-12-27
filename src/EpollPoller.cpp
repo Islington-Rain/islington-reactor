@@ -16,7 +16,10 @@ namespace reactor {
 namespace {
 
 uint32_t toEpollEvents(uint32_t events, bool edgeTriggered) {
-  uint32_t e = edgeTriggered ? EPOLLET : 0;
+  uint32_t e = 0;
+  if (edgeTriggered) {
+    e = static_cast<uint32_t>(EPOLLET);
+  }
   if (events & (POLLIN | POLLPRI)) {
     e |= EPOLLIN | EPOLLPRI;
   }
